@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Phish Prevent Popup</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 10px; width: 250px; }
+    #status { margin-top: 10px; }
+    button { padding: 5px 10px; }
+  </style>
+</head>
+<body>
+  <h3>Phish Prevent</h3>
+  <button id="checkBtn">Check Current Page</button>
+  <div id="status"></div>
+
+  <script>
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
+        const url = tabs[0].url;
+        chrome.runtime.sendMessage({ action: "check_url", url }, response => {
+          if (response.error) {
+            document.getElementById("status").innerText = `Error: ${response.error}`;
+          } else {
+            document.getElementById("status").innerText = `Risk: ${response.risk}\nAdvice: ${response.advice}`;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

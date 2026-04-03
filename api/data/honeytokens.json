@@ -1,0 +1,4 @@
+[
+  { "id": "ht-1", "token": "admin@acme.example", "created_at": 0, "used": 0 },
+  { "id": "ht-2", "token": "finance_otp_42", "created_at": 0, "used": 0 }
+]

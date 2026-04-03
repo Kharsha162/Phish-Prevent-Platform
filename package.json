@@ -1,0 +1,8 @@
+{
+  "name": "phish-prevent-platform",
+  "version": "1.0.0",
+  "description": "Unified phishing prevention platform",
+  "scripts": {
+    "start": "echo 'Use docker-compose up --build to run all services'"
+  }
+}

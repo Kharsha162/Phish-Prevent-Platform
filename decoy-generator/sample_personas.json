@@ -1,0 +1,24 @@
+[
+  {
+    "id": "e7d9c8f9-3d7e-4b1a-9a2f-0f2a1b9f8a11",
+    "name": "Aarav Sharma",
+    "title": "Security Analyst",
+    "company": "Bluewave Technologies",
+    "email": "aarav.sharma@example.com",
+    "bio": "Enthusiastic about secure systems and automation.",
+    "linkedin": "https://www.linkedin.com/in/aarav-sharma",
+    "github": "https://github.com/aaravsharma",
+    "created_at": 1710000000000
+  },
+  {
+    "id": "a2b3c4d5-6e7f-48ab-9012-3c4d5e6f7a88",
+    "name": "Kavya Patel",
+    "title": "Product Manager",
+    "company": "Novus Systems",
+    "email": "kavya.patel@company.test",
+    "bio": "Product-minded engineer who loves building scalable services.",
+    "linkedin": "https://www.linkedin.com/in/kavya-patel",
+    "github": "https://github.com/kavyapatel",
+    "created_at": 1710000000000
+  }
+]

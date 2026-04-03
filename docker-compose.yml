@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  api:
+    build: ./api
+    container_name: phish-api
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+    networks:
+      - phish-net
+    volumes:
+      - ./api/data:/usr/src/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"  # maps nginx port 80 to localhost:3000
+    depends_on:
+      - api
+
+
+  sinkhole:
+    build: ./sinkhole
+    container_name: phish-sinkhole
+    ports:
+      - "5000:5000"
+    networks:
+      - phish-net
+
+networks:
+  phish-net:
+    driver: bridge
